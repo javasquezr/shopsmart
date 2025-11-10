@@ -1,0 +1,52 @@
+<div class="product-detail-container" *ngIf="product">
+  <button mat-icon-button (click)="goBack()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <div class="product-content">
+    <div class="product-image-section">
+      <img [src]="getImageUrl()" [alt]="product.name" class="product-image">
+    </div>
+
+    <div class="product-info-section">
+      <h1 class="product-name">{{ product.name }}</h1>
+      <div class="product-meta">
+        <span class="product-category">{{ product.category }}</span>
+        <div class="product-rating">
+          <mat-icon>star</mat-icon>
+          <span>{{ product.rating }}</span>
+        </div>
+      </div>
+      <p class="product-description">{{ product.description }}</p>
+      
+      <div class="product-price-section">
+        <span class="price">{{ product.price | currency: 'USD' }}</span>
+        <span class="stock" *ngIf="product.stock > 0">En stock ({{ product.stock }})</span>
+        <span class="stock out-of-stock" *ngIf="product.stock === 0">Agotado</span>
+      </div>
+
+      <div class="product-actions">
+        <div class="quantity-selector">
+          <button mat-icon-button (click)="decreaseQuantity()" [disabled]="quantity <= 1">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span>{{ quantity }}</span>
+          <button mat-icon-button (click)="increaseQuantity()" [disabled]="quantity >= product.stock">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="addToCart()"
+          [disabled]="product.stock === 0"
+          class="add-to-cart-button">
+          <mat-icon>shopping_cart</mat-icon>
+          Agregar al Carrito
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

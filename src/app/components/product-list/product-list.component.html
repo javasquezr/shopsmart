@@ -1,0 +1,41 @@
+<div class="product-list-container">
+  <div class="filters-section">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Buscar productos</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+        placeholder="Buscar...">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Categoría</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (selectionChange)="applyFilters()">
+        <mat-option value="all">Todas</mat-option>
+        <mat-option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-button (click)="clearFilters()">
+      <mat-icon>clear</mat-icon>
+      Limpiar
+    </button>
+  </div>
+
+  <div class="products-grid">
+    <app-product-card
+      *ngFor="let product of filteredProducts"
+      [product]="product">
+    </app-product-card>
+  </div>
+
+  <div *ngIf="filteredProducts.length === 0" class="empty-state">
+    <mat-icon>inbox</mat-icon>
+    <p>No se encontraron productos</p>
+  </div>
+</div>
+

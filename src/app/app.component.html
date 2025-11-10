@@ -1,0 +1,45 @@
+<mat-toolbar color="primary">
+  <mat-icon>shopping_bag</mat-icon>
+  <span routerLink="/" style="cursor: pointer;">ShopSmart</span>
+  <span class="spacer"></span>
+  
+  <button mat-button routerLink="/" routerLinkActive="active">
+    <mat-icon>home</mat-icon>
+    Productos
+  </button>
+
+  <button mat-button routerLink="/cart" routerLinkActive="active">
+    <mat-icon>shopping_cart</mat-icon>
+    Carrito
+    <span *ngIf="cartItemCount > 0" class="badge">{{ cartItemCount }}</span>
+  </button>
+
+  <ng-container *ngIf="currentUser$ | async as user; else loginButton">
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ user.name }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item *ngIf="isAdmin()" routerLink="/admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Admin
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Cerrar Sesión
+      </button>
+    </mat-menu>
+  </ng-container>
+
+  <ng-template #loginButton>
+    <button mat-button routerLink="/login" routerLinkActive="active">
+      <mat-icon>login</mat-icon>
+      Iniciar Sesión
+    </button>
+  </ng-template>
+</mat-toolbar>
+
+<div class="app-content">
+  <router-outlet></router-outlet>
+</div>
+

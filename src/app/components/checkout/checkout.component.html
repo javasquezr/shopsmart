@@ -1,0 +1,154 @@
+<div class="checkout-container">
+  <h1 class="page-title">Checkout</h1>
+
+  <div class="checkout-content">
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout-form">
+      <mat-card class="form-section">
+        <mat-card-header>
+          <mat-card-title>Información de Envío</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nombre Completo</mat-label>
+              <input matInput formControlName="fullName">
+              <mat-error *ngIf="checkoutForm.get('fullName')?.hasError('required')">
+                {{ getErrorMessage('fullName') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email">
+              <mat-error *ngIf="checkoutForm.get('email')?.hasError('required')">
+                {{ getErrorMessage('email') }}
+              </mat-error>
+              <mat-error *ngIf="checkoutForm.get('email')?.hasError('email')">
+                {{ getErrorMessage('email') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Dirección</mat-label>
+              <input matInput formControlName="address">
+              <mat-error *ngIf="checkoutForm.get('address')?.hasError('required')">
+                {{ getErrorMessage('address') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Ciudad</mat-label>
+              <input matInput formControlName="city">
+              <mat-error *ngIf="checkoutForm.get('city')?.hasError('required')">
+                {{ getErrorMessage('city') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Código Postal</mat-label>
+              <input matInput formControlName="zipCode">
+              <mat-error *ngIf="checkoutForm.get('zipCode')?.hasError('required')">
+                {{ getErrorMessage('zipCode') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="form-section">
+        <mat-card-header>
+          <mat-card-title>Información de Pago</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Método de Pago</mat-label>
+              <mat-select formControlName="paymentMethod">
+                <mat-option value="credit">Tarjeta de Crédito</mat-option>
+                <mat-option value="debit">Tarjeta de Débito</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Número de Tarjeta</mat-label>
+              <input matInput formControlName="cardNumber" placeholder="1234 5678 9012 3456">
+              <mat-error *ngIf="checkoutForm.get('cardNumber')?.hasError('required')">
+                {{ getErrorMessage('cardNumber') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nombre en la Tarjeta</mat-label>
+              <input matInput formControlName="cardName">
+              <mat-error *ngIf="checkoutForm.get('cardName')?.hasError('required')">
+                {{ getErrorMessage('cardName') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Fecha de Vencimiento</mat-label>
+              <input matInput formControlName="expiryDate" placeholder="MM/YY">
+              <mat-error *ngIf="checkoutForm.get('expiryDate')?.hasError('required')">
+                {{ getErrorMessage('expiryDate') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>CVV</mat-label>
+              <input matInput formControlName="cvv" type="password" maxlength="3">
+              <mat-error *ngIf="checkoutForm.get('cvv')?.hasError('required')">
+                {{ getErrorMessage('cvv') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="checkoutForm.invalid || isLoading"
+        class="submit-button">
+        <mat-spinner *ngIf="isLoading" diameter="20" class="spinner"></mat-spinner>
+        <span *ngIf="!isLoading">Realizar Pedido</span>
+      </button>
+    </form>
+
+    <div class="order-summary">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Resumen del Pedido</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span>{{ total | currency: 'USD' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Envío:</span>
+            <span>Gratis</span>
+          </div>
+          <mat-divider></mat-divider>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span>{{ total | currency: 'USD' }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
